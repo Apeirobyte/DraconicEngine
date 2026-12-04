@@ -48,7 +48,6 @@ export namespace draco::math {
         constexpr Vector2& operator/=(const Vector2& other) noexcept;
         constexpr Vector2& operator/=(f32 other) noexcept;
         constexpr Vector2& operator=(f32 other) noexcept;
-        static constexpr i32 S = 2;
     };
 
     struct alignas(16) Vector3 {
@@ -91,7 +90,6 @@ export namespace draco::math {
         constexpr Vector3& operator/=(const Vector3& other) noexcept;
         constexpr Vector3& operator/=(f32 other) noexcept;
         constexpr Vector3& operator=(f32 other) noexcept;
-        static constexpr i32 S = 3;
     };
 
 	struct alignas(16) Vector4 {
@@ -137,22 +135,24 @@ export namespace draco::math {
         constexpr Vector4& operator/=(const Vector4& other) noexcept;
         constexpr Vector4& operator/=(f32 other) noexcept;
         constexpr Vector4& operator=(f32 other) noexcept;
-        static constexpr i32 S = 4;
     };
 }
 
 namespace internal {
     using namespace draco;
 
-
+    template <typename T>
+    concept is_vector = requires(T v) {
+        { T()[0] };
+    };
 
     template<
         typename TVector,
         typename TComponent = std::remove_reference_t<decltype(TVector()[0])>,
-        usize size = sizeof(TVector) / sizeof(TComponent)//(std::is_same_v<TVector, draco::math::Vector3> ? 3 : sizeof(TVector) / sizeof(TComponent))
+        // TODO: Find proper way to find vector size
+        usize size = (std::is_same_v<TVector, draco::math::Vector3> ? 3 : sizeof(TVector) / sizeof(TComponent))
     >
     struct ComponentOperation {
-        static constexpr usize test = std::is_same_v<TVector, draco::math::Vector3> ? 3 : sizeof(TVector) / sizeof(TComponent);
         static constexpr TComponent arg_value(const TVector& arg, const i32 i) { return arg[i]; }
         static constexpr TComponent arg_value(const TComponent& arg, const i32 i) { return arg; }
 
@@ -175,7 +175,7 @@ namespace internal {
             template <func<sizeof...(TArgs)> func>
             static constexpr TVector call(TArgs... args) {
                 TVector result;
-                for (i32 i = 0; i < test; ++i) {
+                for (i32 i = 0; i < size; ++i) {
                     result[i] = func(arg_value(args, i)...);
                 }
                 return result;

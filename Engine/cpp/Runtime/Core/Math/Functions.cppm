@@ -21,6 +21,11 @@ export namespace draco::math {
     }
 
     template <arithmetic T>
+    constexpr T clamp(T x, T x_min, T x_max) {
+        return max(x_min, min(x, x_max));
+    }
+
+    template <arithmetic T>
     constexpr T sqr(T x) noexcept { return x*x; }
 
     template <std::floating_point T>

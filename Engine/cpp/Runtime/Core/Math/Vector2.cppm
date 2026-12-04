@@ -4,6 +4,7 @@ module;
 #include <format>
 
 export module core.math.types:vector2;
+//export import :vectorcommon;
 export import :common;
 
 import core.math.constants;
@@ -262,7 +263,7 @@ export namespace draco::math {
     }
 
     // Returns component-wise minimum
-    [[nodiscard]] constexpr Vector2 min(const Vector2& a, const Vector2& b) noexcept {
+    /*[[nodiscard]] constexpr Vector2 min(const Vector2& a, const Vector2& b) noexcept {
         return {
             std::min(a.x, b.x),
             std::min(a.y, b.y)
@@ -278,7 +279,7 @@ export namespace draco::math {
 
     [[nodiscard]] constexpr Vector2 min(const f32 a, const Vector2& b) noexcept {
         return min(b, a);
-    }
+    }*/
 
     // Returns the vector with the smaller length
     [[nodiscard]] constexpr Vector2 min_length(const Vector2& a, const Vector2& b) noexcept {
@@ -301,7 +302,7 @@ export namespace draco::math {
     }
 
     // Returns component-wise maximum
-    [[nodiscard]] constexpr Vector2 max(const Vector2& a, const Vector2& b) noexcept {
+    /*[[nodiscard]] constexpr Vector2 max(const Vector2& a, const Vector2& b) noexcept {
         return {
             std::max(a.x, b.x),
             std::max(a.y, b.y)
@@ -317,7 +318,7 @@ export namespace draco::math {
 
     [[nodiscard]] constexpr Vector2 max(const f32 a, const Vector2& b) noexcept {
         return max(b, a);
-    }
+    }*/
 
     // Returns the vector with the larger length
     [[nodiscard]] constexpr Vector2 max_length(const Vector2& a, const Vector2& b) noexcept {
@@ -342,13 +343,13 @@ export namespace draco::math {
     }
 
     // Clamps each component of x to the range [x_min, x_max]. Presupposes x_min <= x_max.
-    [[nodiscard]] constexpr Vector2 clamp(const Vector2& x, const Vector2& x_min, const Vector2& x_max) noexcept {
+    /*[[nodiscard]] constexpr Vector2 clamp(const Vector2& x, const Vector2& x_min, const Vector2& x_max) noexcept {
         return max(x_min, min(x, x_max));
     }
 
     [[nodiscard]] constexpr Vector2 clamp(const Vector2& x, const f32 x_min, const f32 x_max) noexcept {
         return max(x_min, min(x, x_max));
-    }
+    }*/
 
     // Clamps the length of the vector to the range [x_min, x_max]. Presupposes x_min <= x_max. Returns the 0 vector if the vector is too small to be normalized.
     [[nodiscard]] Vector2 clamp_length(const Vector2& v, const f32 x_min, const f32 x_max) noexcept {

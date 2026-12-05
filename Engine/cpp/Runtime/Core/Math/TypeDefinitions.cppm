@@ -1,9 +1,4 @@
-module;
-
-#include <type_traits>
-#include <utility>
-
-export module core.math.types:common;
+export module core.math.types:defs;
 import core.defs;
 
 export namespace draco::math {
@@ -11,8 +6,31 @@ export namespace draco::math {
 	struct Vector3;
 	struct Vector4;
 
+    struct RowVector2;
+    struct RowVector3;
+    struct RowVector4;
+
+    using ColVector2 = Vector2;
+    using ColVector3 = Vector3;
+    using ColVector4 = Vector4;
+
+    struct Matrix2x2;
+    struct Matrix2x3;
+    struct Matrix2x4;
+
+    struct Matrix3x2;
+    struct Matrix3x3;
+    struct Matrix3x4;
+
+    struct Matrix4x2;
+    struct Matrix4x3;
+    struct Matrix4x4;
+
+    struct Quaternion;
+
     struct alignas(8) Vector2 {
         f32 x, y;
+        static constexpr i32 size = 2;
 
         // constructors
         [[nodiscard]] constexpr Vector2() noexcept = default;
@@ -52,6 +70,7 @@ export namespace draco::math {
 
     struct alignas(16) Vector3 {
         f32 x, y, z;
+        static constexpr i32 size = 3;
 
         // constructors
         [[nodiscard]] constexpr Vector3() noexcept = default;
@@ -94,6 +113,7 @@ export namespace draco::math {
 
 	struct alignas(16) Vector4 {
         f32 x, y, z, w;
+        static constexpr i32 size = 4;
 
         // constructors
         [[nodiscard]] constexpr Vector4() noexcept = default;
@@ -136,110 +156,4 @@ export namespace draco::math {
         constexpr Vector4& operator/=(f32 other) noexcept;
         constexpr Vector4& operator=(f32 other) noexcept;
     };
-}
-
-namespace internal {
-    using namespace draco;
-
-    template <typename T>
-    concept is_vector = requires(T v) {
-        { T()[0] };
-    };
-
-    template<
-        typename TVector,
-        typename TComponent = std::remove_reference_t<decltype(TVector()[0])>,
-        // TODO: Find proper way to find vector size
-        usize size = (std::is_same_v<TVector, draco::math::Vector3> ? 3 : sizeof(TVector) / sizeof(TComponent))
-    >
-    struct ComponentOperation {
-        static constexpr TComponent arg_value(const TVector& arg, const i32 i) { return arg[i]; }
-        static constexpr TComponent arg_value(const TComponent& arg, const i32 i) { return arg; }
-
-        template <auto _>
-        using component = TComponent;
-
-        template <typename Indices>
-        struct func_impl;
-    
-        template <usize... I>
-        struct func_impl<std::index_sequence<I...>> {
-            using type = TComponent(*)(component<I>...);
-        };
-    
-        template <usize count>
-        using func = func_impl<std::make_index_sequence<count>>::type;
-
-        template<typename... TArgs>
-        struct args {
-            template <func<sizeof...(TArgs)> func>
-            static constexpr TVector call(TArgs... args) {
-                TVector result;
-                for (i32 i = 0; i < size; ++i) {
-                    result[i] = func(arg_value(args, i)...);
-                }
-                return result;
-            }
-        };
-    };
-}
-
-template<typename T>
-consteval const T& select(const draco::i32 i, const T& v1, const T& v2) {
-    switch (i) {
-        case 0:  return v1;
-        case 1:  return v2;
-        default: throw "Index out of range";
-    }
-}
-
-template<typename T>
-consteval T& select(const draco::i32 i, T& v1, T& v2) {
-    switch (i) {
-        case 0:  return v1;
-        case 1:  return v2;
-        default: throw "Index out of range";
-    }
-}
-
-template<typename T>
-consteval const T& select(const draco::i32 i, const T& v1, const T& v2, const T& v3) {
-    switch (i) {
-        case 0:  return v1;
-        case 1:  return v2;
-        case 2:  return v3;
-        default: throw "Index out of range";
-    }
-}
-
-template<typename T>
-consteval T& select(const draco::i32 i, T& v1, T& v2, T& v3) {
-    switch (i) {
-        case 0:  return v1;
-        case 1:  return v2;
-        case 2:  return v3;
-        default: throw "Index out of range";
-    }
-}
-
-template<typename T>
-consteval const T& select(const draco::i32 i, const T& v1, const T& v2, const T& v3, const T& v4) {
-    switch (i) {
-        case 0:  return v1;
-        case 1:  return v2;
-        case 2:  return v3;
-        case 3:  return v4;
-        default: throw "Index out of range";
-    }
-}
-
-template<typename T>
-consteval T& select(const draco::i32 i, T& v1, T& v2, T& v3, T& v4) {
-    switch (i) {
-        case 0:  return v1;
-        case 1:  return v2;
-        case 2:  return v3;
-        case 3:  return v4;
-        default: throw "Index out of range";
-    }
 }

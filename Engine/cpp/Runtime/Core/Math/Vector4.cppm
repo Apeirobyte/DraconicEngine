@@ -5,8 +5,8 @@ module;
 #include "Runtime/Platform/intrinsics.h"
 
 export module core.math.types:vector4;
-//export import :vectorcommon;
-export import :common;
+export import :defs;
+import :internal;
 
 import core.math.constants;
 import core.math.functions;
@@ -184,54 +184,6 @@ export namespace draco::math {
     [[nodiscard]] constexpr Vector4 Vector4::operator-() const noexcept {
         return { -x, -y, -z, -w };
     }
-    
-    [[nodiscard]] constexpr Vector4 operator+(const Vector4& a, const Vector4& b) noexcept {
-        return { a.x+b.x, a.y+b.y, a.z+b.z, a.w+b.w };
-    }
-
-    [[nodiscard]] constexpr Vector4 operator+(const Vector4& a, const f32 b) noexcept {
-        return { a.x+b, a.y+b, a.z+b, a.w+b };
-    }
-
-    [[nodiscard]] constexpr Vector4 operator+(const f32 a, const Vector4& b) noexcept {
-        return b+a;
-    }
-
-    [[nodiscard]] constexpr Vector4 operator-(const Vector4& a, const Vector4& b) noexcept {
-        return { a.x-b.x, a.y-b.y, a.z-b.z, a.w-b.w };
-    }
-
-    [[nodiscard]] constexpr Vector4 operator-(const Vector4& a, const f32 b) noexcept {
-        return { a.x-b, a.y-b, a.z-b, a.w-b };
-    }
-
-    [[nodiscard]] constexpr Vector4 operator-(const f32 a, const Vector4& b) noexcept {
-        return { a-b.x, a-b.y, a-b.z, a-b.w };
-    }
-
-    [[nodiscard]] constexpr Vector4 operator*(const Vector4& a, const Vector4& b) noexcept {
-        return { a.x*b.x, a.y*b.y, a.z*b.z, a.w*b.w };
-    }
-
-    [[nodiscard]] constexpr Vector4 operator*(const Vector4& a, const f32 b) noexcept {
-        return { a.x*b, a.y*b, a.z*b, a.w*b };
-    }
-
-    [[nodiscard]] constexpr Vector4 operator*(const f32 a, const Vector4& b) noexcept {
-        return b*a;
-    }
-
-    [[nodiscard]] constexpr Vector4 operator/(const Vector4& a, const Vector4& b) noexcept {
-        return { a.x/b.x, a.y/b.y, a.z/b.z, a.w/b.w };
-    }
-    
-    [[nodiscard]] constexpr Vector4 operator/(const Vector4& a, const f32 b) noexcept {
-        return a * (1.0f / b);
-    }
-    
-    [[nodiscard]] constexpr Vector4 operator/(const f32 a, const Vector4& b) noexcept {
-        return { a/b.x, a/b.y, a/b.z, a/b.w };
-    }
 
     // functions
     
@@ -267,18 +219,3 @@ export namespace draco::math {
         return a.x*b.x + a.y*b.y + a.z*b.z + a.w*b.w;
     }
 } // namespace draco::math
-
-export namespace std {
-    template<> struct formatter<draco::math::Vector4> : formatter<draco::f32> {
-        auto format(const draco::math::Vector4& v, format_context& ctx) const {
-            ctx.advance_to(format_to(ctx.out(), "{{"));
-
-            for (draco::i32 i = 0; i < 4; ++i) {
-                if (i) ctx.advance_to(format_to(ctx.out(), ", "));
-                ctx.advance_to(formatter<draco::f32>::format(v[i], ctx));
-            }
-
-            return format_to(ctx.out(), "}}");
-        }
-    };
-}

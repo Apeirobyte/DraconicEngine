@@ -4,8 +4,8 @@ module;
 #include <format>
 
 export module core.math.types:vector3;
-//export import :vectorcommon;
-export import :common;
+export import :defs;
+import :internal;
 
 import core.math.constants;
 import core.math.functions;
@@ -167,54 +167,6 @@ export namespace draco::math {
     [[nodiscard]] constexpr Vector3 Vector3::operator-() const noexcept {
         return { -x, -y, -z };
     }
-    
-    [[nodiscard]] constexpr Vector3 operator+(const Vector3& a, const Vector3& b) noexcept {
-        return { a.x+b.x, a.y+b.y, a.z+b.z };
-    }
-
-    [[nodiscard]] constexpr Vector3 operator+(const Vector3& a, const f32 b) noexcept {
-        return { a.x+b, a.y+b, a.z+b };
-    }
-
-    [[nodiscard]] constexpr Vector3 operator+(const f32 a, const Vector3& b) noexcept {
-        return b+a;
-    }
-
-    [[nodiscard]] constexpr Vector3 operator-(const Vector3& a, const Vector3& b) noexcept {
-        return { a.x-b.x, a.y-b.y, a.z-b.z };
-    }
-
-    [[nodiscard]] constexpr Vector3 operator-(const Vector3& a, const f32 b) noexcept {
-        return { a.x-b, a.y-b, a.z-b };
-    }
-
-    [[nodiscard]] constexpr Vector3 operator-(const f32 a, const Vector3& b) noexcept {
-        return { a-b.x, a-b.y, a-b.z };
-    }
-
-    [[nodiscard]] constexpr Vector3 operator*(const Vector3& a, const Vector3& b) noexcept {
-        return { a.x*b.x, a.y*b.y, a.z*b.z };
-    }
-
-    [[nodiscard]] constexpr Vector3 operator*(const Vector3& a, const f32 b) noexcept {
-        return { a.x*b, a.y*b, a.z*b };
-    }
-
-    [[nodiscard]] constexpr Vector3 operator*(const f32 a, const Vector3& b) noexcept {
-        return b*a;
-    }
-
-    [[nodiscard]] constexpr Vector3 operator/(const Vector3& a, const Vector3& b) noexcept {
-        return { a.x/b.x, a.y/b.y, a.z/b.z };
-    }
-    
-    [[nodiscard]] constexpr Vector3 operator/(const Vector3& a, const f32 b) noexcept {
-        return a * (1.0f / b);
-    }
-    
-    [[nodiscard]] constexpr Vector3 operator/(const f32 a, const Vector3& b) noexcept {
-        return { a/b.x, a/b.y, a/b.z };
-    }
 
     // functions
 
@@ -227,19 +179,4 @@ export namespace draco::math {
     [[nodiscard]] constexpr Vector3 cross(const Vector3& a, const Vector3& b) noexcept {
         return { a.y*b.z - a.z*b.y, a.z*b.x - a.x*b.z, a.x*b.y - a.y*b.x };
     }
-}
-
-export namespace std {
-    template<> struct formatter<draco::math::Vector3> : formatter<draco::f32> {
-        auto format(const draco::math::Vector3& v, format_context& ctx) const {
-            ctx.advance_to(format_to(ctx.out(), "{{"));
-
-            for (draco::i32 i = 0; i < 3; ++i) {
-                if (i) ctx.advance_to(format_to(ctx.out(), ", "));
-                ctx.advance_to(formatter<draco::f32>::format(v[i], ctx));
-            }
-
-            return format_to(ctx.out(), "}}");
-        }
-    };
 }

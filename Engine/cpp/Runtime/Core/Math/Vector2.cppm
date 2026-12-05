@@ -4,8 +4,8 @@ module;
 #include <format>
 
 export module core.math.types:vector2;
-//export import :vectorcommon;
-export import :common;
+export import :defs;
+import :internal;
 
 import core.math.constants;
 import core.math.functions;
@@ -150,54 +150,6 @@ export namespace draco::math {
     [[nodiscard]] constexpr Vector2 Vector2::operator-() const noexcept {
         return { -x, -y };
     }
-    
-    [[nodiscard]] constexpr Vector2 operator+(const Vector2& a, const Vector2& b) noexcept {
-        return { a.x+b.x, a.y+b.y };
-    }
-
-    [[nodiscard]] constexpr Vector2 operator+(const Vector2& a, const f32 b) noexcept {
-        return { a.x+b, a.y+b };
-    }
-
-    [[nodiscard]] constexpr Vector2 operator+(const f32 a, const Vector2& b) noexcept {
-        return b+a;
-    }
-
-    [[nodiscard]] constexpr Vector2 operator-(const Vector2& a, const Vector2& b) noexcept {
-        return { a.x-b.x, a.y-b.y };
-    }
-
-    [[nodiscard]] constexpr Vector2 operator-(const Vector2& a, const f32 b) noexcept {
-        return { a.x-b, a.y-b };
-    }
-
-    [[nodiscard]] constexpr Vector2 operator-(const f32 a, const Vector2& b) noexcept {
-        return { a-b.x, a-b.y };
-    }
-
-    [[nodiscard]] constexpr Vector2 operator*(const Vector2& a, const Vector2& b) noexcept {
-        return { a.x*b.x, a.y*b.y };
-    }
-
-    [[nodiscard]] constexpr Vector2 operator*(const Vector2& a, const f32 b) noexcept {
-        return { a.x*b, a.y*b };
-    }
-
-    [[nodiscard]] constexpr Vector2 operator*(const f32 a, const Vector2& b) noexcept {
-        return b*a;
-    }
-
-    [[nodiscard]] constexpr Vector2 operator/(const Vector2& a, const Vector2& b) noexcept {
-        return { a.x/b.x, a.y/b.y };
-    }
-    
-    [[nodiscard]] constexpr Vector2 operator/(const Vector2& a, const f32 b) noexcept {
-        return a * (1.0f / b);
-    }
-    
-    [[nodiscard]] constexpr Vector2 operator/(const f32 a, const Vector2& b) noexcept {
-        return { a/b.x, a/b.y };
-    }
 
     // functions
 
@@ -205,16 +157,4 @@ export namespace draco::math {
     [[nodiscard]] constexpr f32 dot(const Vector2& a, const Vector2& b) noexcept {
         return a.x*b.x + a.y*b.y;
     }
-}
-
-export namespace std {
-    template<> struct formatter<draco::math::Vector2> : formatter<draco::f32> {
-        auto format(const draco::math::Vector2& v, format_context& ctx) const {
-            ctx.advance_to(format_to(ctx.out(), "{{"));
-            ctx.advance_to(formatter<draco::f32>::format(v.x, ctx));
-            ctx.advance_to(format_to(ctx.out(), ", "));
-            ctx.advance_to(formatter<draco::f32>::format(v.y, ctx));
-            return format_to(ctx.out(), "}}");
-        }
-    };
 }
